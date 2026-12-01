@@ -276,7 +276,7 @@ a{color:var(--accent)}
     },
     {
       "tone": "bad",
-      "text": "==Resolve the [device] / [device] note conflict==. The Dec 1 note on [device] says \"Marshall plans to upgrade today\", but [device] is an iMac Pro 2017 that cannot run macOS 26;"
+      "text": "[device] / [device] — resolved Dec 1. Ryan confirmed [device] is the MacBook Pro that can be upgraded, so the Dec 1 export's notes were on the wrong rows: \"Marshall plans to upgrade today\" belongs to [device] (Mac14,6), and the…"
     },
     {
       "tone": "warn",
@@ -858,6 +858,16 @@ a{color:var(--accent)}
       "why": "The Dec 1 export used the short format: it crashed remaining_by_manager.py and made compute_metrics report 0 silent devices instead of 3. Snapshots are now normalised to ISO on write"
     },
     {
+      "date": "2026-12-01",
+      "what": "Jamf's \" (2)\" / \" (3)\" record suffix is stripped from computer names at intake. [device] and [device] are recorded as [device] and [device] everywhere, back through all 16 history snapshots.",
+      "why": "Ryan, Dec 1. The suffix marks a duplicate Jamf record, not a different machine, so it does not belong in notices, spreadsheets or the ledger."
+    },
+    {
+      "date": "2026-12-01",
+      "what": "[device] is the Mac being upgraded; [device] is the one being replaced. The Dec 1 export's two notes for Marshall Perrin were on the wrong rows",
+      "why": "Ryan confirmed Dec 1 that [device] is the MacBook Pro that can be upgraded. [device] is an iMac Pro 2017 and cannot run macOS 26 at all, so \"plans to upgrade today\" could never have applied to it"
+    },
+    {
       "date": "2026-11-24",
       "what": "A \"Final Reminder\" round went to division managers, addressed to the division head with the staff member's manager in cc, listing each staff member, Mac, asset tag and a notes column",
       "why": "Phil. The Nov 16 round reached branch managers; this one went a level up and added per-person notes. 25 of the 30 Macs named upgraded within the week — the most effective single action in the project"
@@ -866,16 +876,6 @@ a{color:var(--accent)}
       "date": "2026-11-19",
       "what": "Geoff Carter takes the lead on replacing the macOS 26-ceiling Macs; Phil handles the return of Maria Bertch's machine",
       "why": "Phil closed the loop on the Nov 18–19 replacement thread"
-    },
-    {
-      "date": "2026-11-18",
-      "what": "The mac_upgrade distribution list is not used for project notices. Mass notices to users go out with the recipients in BCC, built from the current Jamf export;",
-      "why": "Ryan, Nov 18: this is what was actually done. DL membership does not track the Jamf group, and the group changes every week, so a list built from the export is the only one that matches the devices…"
-    },
-    {
-      "date": "2026-11-18",
-      "what": "The reusable procedure is being written to replace KB0015169, and will be published as a new KB with its own number and link.",
-      "why": "Ryan, Nov 18. The old article was written for a single cycle and is already out of step with how the project actually ran (Friday reporting, the mac_upgrade DL, the pre-Self-Service upgrade route)."
     }
   ],
   "questions": [
@@ -891,7 +891,6 @@ a{color:var(--accent)}
     "Are there Intel Macs in the out-of-scope macOS 26 group (267)?",
     "Do [device] (Sosey, back Dec 7) and [device] (Hesman) get a grace period",
     "Is [device] cut off or simply recovered?",
-    "[device] / [device]: are the Dec 1 notes swapped?",
     "Does [device] (Geiger) get a final reminder before enforcement?"
   ],
   "links": []
