@@ -100,7 +100,7 @@ a{color:var(--accent)}
   "updated": "2026-12-02",
   "deadline": "2026-12-01",
   "status": {
-    "label": "107 of 123 Macs have left the macOS 15 group (Dec 1 report, −53 since Nov 18 — the…",
+    "label": "109 of 123 Macs have left the macOS 15 group. [device] and [device] upgraded Dec 1 (Ryan…",
     "tone": "ok"
   },
   "targetOS": "macOS 26 (26.7.1) for the Macs on macOS 15. Macs already on macOS 26 are out of scope. See Upgrade Approach",
@@ -255,48 +255,60 @@ a{color:var(--accent)}
       "buildsDone": 0,
       "buildsTotal": "TBD",
       "notes": "Deadline day. Dec 1 report (\"16 Computers in RL - 15 Eligible Extended Report\", which this time already includes the 4 that can't run Tahoe): 16 still on macOS 15, −53 since Nov 18 — the largest move…"
+    },
+    {
+      "date": "2026-12-02",
+      "upgradesDone": "28 confirmed (+4 decommissioned; 77 not yet confirmed)",
+      "upgradesTotal": "123",
+      "buildsDone": 0,
+      "buildsTotal": "TBD",
+      "notes": "Enforcement day. [device] and [device] upgraded Dec 1 (Ryan confirmed Dec 2): 14 still on macOS 15, 109 of 123 out of the group. Of the 14, 9 are having the NAC certificate removed and 5 are held back."
     }
   ],
   "attention": [
     {
+      "tone": "bad",
+      "text": "Hand the NAC removal list to Sam W / Mark and confirm the removal time. The list is Attachments/Data/NAC Cert Removal List (2026-12-02).csv — 9 Macs. TBD since September; the Final Notice commits to today."
+    },
+    {
       "tone": "warn",
-      "text": "Send the Final Notice tonight. The BCC list is now real: build it from the Dec 1 export with the exclusions applied — that leaves a handful of users, not 69. See Status - Remaining Macs (2026-12-01) for the cut."
+      "text": "==Three of the 9 cannot run macOS 26 at all== — [device] (Ake), [device] (Bohlin), [device] (Perrin). They are hardware-replacement cases, not users who ignored the notices, and two of the three are emeritus."
+    },
+    {
+      "tone": "warn",
+      "text": "Confirm [device]'s exclusion. Ryan named Riess, Lotz and Reinhart; the list also leaves out [device], consistent with \"permission to remove the computer\" from Dec 1. One line closes it."
+    },
+    {
+      "tone": "warn",
+      "text": "[device] (Zane Geiger) is being cut off without his manager ever being reminded — Manuel Sanchez was not in the Nov 24 round. A call before the cert comes off may be fairer and faster. Open question 20 is still open."
+    },
+    {
+      "tone": "warn",
+      "text": "Send the email to Phil — Email to Phil - 9 Remaining Computers, with the computer / user / manager table he asked for."
+    },
+    {
+      "tone": "warn",
+      "text": "Access-removed email to the 9 once the certs are pulled (Non_compliant_restore_email), and re-deploy the NAC profile as Macs come back into compliance (failures → KB0014057)."
     },
     {
       "tone": "bad",
-      "text": "Hand the non-compliant list to Sam W / Mark and confirm the Dec 2 cert-removal time. This has been TBD since September and the Final Notice commits to tomorrow."
+      "text": "Close-out update to Phil is due today, 3pm (Weekly Update - 2026-12-02 (Draft)). Pull a real Jamf export first — today's numbers are derived from the Dec 1 export plus Ryan's confirmation, not a fresh pull."
     },
     {
       "tone": "warn",
-      "text": "Brief the Service Desk before the notice goes out. Still open, and the notice points users at them on the day the cut-off lands. Then draft the access-removed email tonight, not after the calls start."
+      "text": "77 Macs have left the group but aren't confirmed in Jamf. This is now the largest gap in the record and the close-out numbers depend on it. One \"Completed upgrades\" export clears the whole backlog."
     },
     {
       "tone": "warn",
-      "text": "Three judgment calls for Phil, tonight:"
-    },
-    {
-      "tone": "bad",
-      "text": "[device] / [device] — resolved Dec 1. Ryan confirmed [device] is the MacBook Pro that can be upgraded, so the Dec 1 export's notes were on the wrong rows: \"Marshall plans to upgrade today\" belongs to [device] (Mac14,6), and the…"
+      "text": "Replacements in motion: Riess's is ordered (RITM0207583); Perrin's Mac mini is being purchased; Geoff is contacting Ake; Bohlin's decommission needs a charge code (DDRF); Allen's removal is approved;"
     },
     {
       "tone": "warn",
-      "text": "77 Macs have left the group but aren't confirmed in Jamf (24 before Nov 18, 53 since). This is now the biggest gap in the record."
-    },
-    {
-      "tone": "bad",
-      "text": "Replacements now in motion (from the Nov 19–24 thread, filed today): Riess's [device] replacement is ordered (RITM0207583, iMac M6, $3,099, Adam approved Nov 24); a Mac mini is being purchased for Marshall Perrin;"
+      "text": "Close-out, once the dust settles: confirm the Nov 25 update, publish the new process KB and retire KB0015169, write Appendices A–C, and file the Nov 24 \"Final Reminder\" wording — 25 of 30 Macs in a week, the most effective…"
     },
     {
       "tone": "warn",
-      "text": "Close-out, once the dust settles: confirm the Nov 25 weekly update (not in the vault), publish the new process KB and retire KB0015169, write Appendices A–C, and file this cycle's lessons."
-    },
-    {
-      "tone": "bad",
-      "text": "Process: the agent is uninstalled; run Run Sweep.command after each export. Fixed today: the Jamf Extended Report writes check-ins as 12/1/26 20:40, which crashed remaining_by_manager.py and silently reported 0 silent devices…"
-    },
-    {
-      "tone": "warn",
-      "text": "Still open and now low-risk: the 7 users on macOS 27; Deb's role; re-export the \"Not Eligible\" group; 19 managers missing on the Replacement List; publish the status page (./statuspage.sh run, last published Oct 30)."
+      "text": "Process note: the Dec 2 NAC list has a \"Computer Name\" header, so Run Sweep.command would have ingested it as the Dec 2 Jamf group and written a bogus 9-Mac snapshot. It now lives in Attachments/Data/, outside the Inbox."
     }
   ],
   "timeline": [
@@ -512,9 +524,23 @@ a{color:var(--accent)}
     },
     {
       "date": "2026-12-02",
+      "conf": "confirmed",
+      "done": true,
+      "event": "[device] and [device] confirmed upgraded (Ryan); group down to 14. NAC removal list built: 9 Macs, 5 held back. Status - Remaining Macs (2026-12-02)",
+      "owner": "Me"
+    },
+    {
+      "date": "2026-12-02",
       "conf": "tbd",
       "done": false,
-      "event": "Remove NAC certs from the Macs still on macOS 15 — confirm date/time with Sam W / Mark (TBD since Sep; the Dec 1 final notice commits to this date).",
+      "event": "Email to Phil listing the 9 remaining computers with users and managers (Email to Phil - 9 Remaining Computers)",
+      "owner": "Me"
+    },
+    {
+      "date": "2026-12-02",
+      "conf": "tbd",
+      "done": false,
+      "event": "Remove NAC certs from the 9 on the removal list — Attachments/Data/NAC Cert Removal List (2026-12-02).csv. Confirm date/time with Sam W / Mark (TBD since Sep).",
       "owner": "Jamf admin"
     },
     {
@@ -576,7 +602,7 @@ a{color:var(--accent)}
     {
       "date": "2026-12-01",
       "conf": "confirmed",
-      "done": false,
+      "done": true,
       "event": "Upgrade deadline → NAC cert removal for non-compliant devices",
       "owner": ""
     },
@@ -838,6 +864,26 @@ a{color:var(--accent)}
   ],
   "decisions": [
     {
+      "date": "2026-12-02",
+      "what": "[device] and [device] upgraded, taking the group from 16 to 14",
+      "why": "Ryan confirmed Dec 2. Recorded in upgrade_status.csv as \"On target\"; exact version not recorded, as Self Service installs 26.7.1"
+    },
+    {
+      "date": "2026-12-02",
+      "what": "The NAC certificate is removed from 9 of the 14. Held back: [device] (Riess), [device] (Lotz), [device] and [device] (Reinhart's 2 SOGS systems, approved exception), and [device] (Allen —…",
+      "why": "Ryan's direction, Dec 2. The first three were on his Dec 1 access-hold notes; the SOGS pair is the Oct 21 exception; [device] follows from \"I've gotten permission to remove the computer\""
+    },
+    {
+      "date": "2026-12-02",
+      "what": "The 3 Macs that cannot run macOS 26 are on the removal list ([device], [device], [device]), reversing the earlier rule that enforcement applies only to devices that could have complied",
+      "why": "Ryan's Dec 2 list. The machines are non-compliant either way and replacements are in train. Consequence to handle: the Final Notice tells users in this position that it does not apply to them, so…"
+    },
+    {
+      "date": "2026-12-02",
+      "what": "Hand-made lists do not go in Inbox/. The NAC removal list lives in Attachments/Data/",
+      "why": "Any CSV with a \"Computer Name\" header is treated by Run Sweep.command as a Jamf group export. Left in the Inbox, this 9-row list would have been ingested as the Dec 2 group 158 snapshot and written a…"
+    },
+    {
       "date": "2026-12-01",
       "what": "[device] (Giuliano) is kept on Intel rather than replaced, and retired once STScI no longer supports Intel Macs",
       "why": "FY27 CFD response in the Nov 19 thread: they need an Intel Mac to support deliveries of their products. It still has to upgrade to macOS 26 to be compliant"
@@ -856,26 +902,6 @@ a{color:var(--accent)}
       "date": "2026-12-01",
       "what": "Last Check-in is parsed from either ISO or Jamf's M/D/YY H:MM in project_lib.py and remaining_by_manager.py",
       "why": "The Dec 1 export used the short format: it crashed remaining_by_manager.py and made compute_metrics report 0 silent devices instead of 3. Snapshots are now normalised to ISO on write"
-    },
-    {
-      "date": "2026-12-01",
-      "what": "Jamf's \" (2)\" / \" (3)\" record suffix is stripped from computer names at intake. [device] and [device] are recorded as [device] and [device] everywhere, back through all 16 history snapshots.",
-      "why": "Ryan, Dec 1. The suffix marks a duplicate Jamf record, not a different machine, so it does not belong in notices, spreadsheets or the ledger."
-    },
-    {
-      "date": "2026-12-01",
-      "what": "[device] is the Mac being upgraded; [device] is the one being replaced. The Dec 1 export's two notes for Marshall Perrin were on the wrong rows",
-      "why": "Ryan confirmed Dec 1 that [device] is the MacBook Pro that can be upgraded. [device] is an iMac Pro 2017 and cannot run macOS 26 at all, so \"plans to upgrade today\" could never have applied to it"
-    },
-    {
-      "date": "2026-11-24",
-      "what": "A \"Final Reminder\" round went to division managers, addressed to the division head with the staff member's manager in cc, listing each staff member, Mac, asset tag and a notes column",
-      "why": "Phil. The Nov 16 round reached branch managers; this one went a level up and added per-person notes. 25 of the 30 Macs named upgraded within the week — the most effective single action in the project"
-    },
-    {
-      "date": "2026-11-19",
-      "what": "Geoff Carter takes the lead on replacing the macOS 26-ceiling Macs; Phil handles the return of Maria Bertch's machine",
-      "why": "Phil closed the loop on the Nov 18–19 replacement thread"
     }
   ],
   "questions": [
@@ -889,9 +915,8 @@ a{color:var(--accent)}
     "Deb's role",
     "Why did the direct 15.8.1 → Tahoe install fail for Marty Durkin (stayed on 15.8.1; worked after updating to 15.8.2)",
     "Are there Intel Macs in the out-of-scope macOS 26 group (267)?",
-    "Do [device] (Sosey, back Dec 7) and [device] (Hesman) get a grace period",
-    "Is [device] cut off or simply recovered?",
-    "Does [device] (Geiger) get a final reminder before enforcement?"
+    "Does [device] (Geiger) get a final reminder before enforcement?",
+    "What message do the 3 can't-run-26 Macs get?"
   ],
   "links": []
 }
