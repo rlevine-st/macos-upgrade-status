@@ -97,11 +97,11 @@ a{color:var(--accent)}
      ===================================================================== -->
 <script id="data" type="application/json">
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-09",
   "deadline": "2026-12-01",
   "status": {
-    "label": "109 of 123 Macs have left the macOS 15 group. [device] and [device] upgraded Dec 1 (Ryan…",
-    "tone": "ok"
+    "label": "Dec 9 (after Ryan's meeting with Phil): 4 Macs remaining, 4 under exception.",
+    "tone": "warn"
   },
   "targetOS": "macOS 26 (26.7.1) for the Macs on macOS 15. Macs already on macOS 26 are out of scope. See Upgrade Approach",
   "scope": {
@@ -565,11 +565,67 @@ a{color:var(--accent)}
       "owner": "Me"
     },
     {
+      "date": "2026-12-09",
+      "conf": "confirmed",
+      "done": true,
+      "event": "Ryan met with Phil on the remaining Macs and exceptions; Status - Remaining Macs (2026-12-09) updated. Adam Riess upgraded both computers",
+      "owner": "Me / Phil"
+    },
+    {
+      "date": "2026-12-09",
+      "conf": "confirmed",
+      "done": true,
+      "event": "[device] (Morrison) rebuilt to macOS 15, per the user's request in the build ticket",
+      "owner": "Me"
+    },
+    {
+      "date": "2026-12-09",
+      "conf": "confirmed",
+      "done": true,
+      "event": "[device] (Bertch): Phil escalated to HR",
+      "owner": "Phil"
+    },
+    {
+      "date": "2026-12-09",
+      "conf": "tbd",
+      "done": false,
+      "event": "Weekly update to Phil, 3pm",
+      "owner": "Me"
+    },
+    {
+      "date": "2026-12-09",
+      "conf": "tbd",
+      "done": false,
+      "event": "Ask Geoff about Thomas Ake's replacement ([device])",
+      "owner": "Me"
+    },
+    {
+      "date": "2026-12-16",
+      "conf": "tbd",
+      "done": false,
+      "event": "If no answer from Geoff on Ake, loop in Phil. New computer lined up → exception ticket; none → decommission",
+      "owner": "Me"
+    },
+    {
+      "date": "2026-12-31",
+      "conf": "tbd",
+      "done": false,
+      "event": "If Brigette Hesman is not back from leave, submit an exception for [device]",
+      "owner": "Me"
+    },
+    {
       "date": null,
       "conf": "tbd",
       "done": false,
       "event": "Assisted upgrades come through Generic Request. Loaner pool and offsite approach for users who ask for help",
       "owner": "Me"
+    },
+    {
+      "date": null,
+      "conf": "tbd",
+      "done": false,
+      "event": "Perrin's Mac mini delivery, then decommission [device]",
+      "owner": "Geoff / Me"
     },
     {
       "date": null,
@@ -820,6 +876,30 @@ a{color:var(--accent)}
         {
           "t": "Get a Jamf \"Completed upgrades\" export to confirm the 77 Macs that left the group unconfirmed — needed to make the close-out numbers factual",
           "done": false
+        },
+        {
+          "t": "Ask Geoff about Thomas Ake's replacement ([device]); loop in Phil if no answer by",
+          "done": false
+        },
+        {
+          "t": "Get delivery date for Perrin's Mac mini, then start the [device] decommission",
+          "done": false
+        },
+        {
+          "t": "Submit [device] exception if Hesman is not back by",
+          "done": false
+        },
+        {
+          "t": "Decide whether [device] needs an exception (rebuilt to macOS 15 at the user's request)",
+          "done": false
+        },
+        {
+          "t": "Get Merle Reinhart's exception ticket numbers ([device], [device])",
+          "done": false
+        },
+        {
+          "t": "Write up lessons learned for the next upgrade cycle",
+          "done": false
         }
       ]
     },
@@ -864,6 +944,26 @@ a{color:var(--accent)}
   ],
   "decisions": [
     {
+      "date": "2026-12-09",
+      "what": "[device] (Ake): Ryan asks Geoff; if no answer in a week (Dec 16), loop in Phil. A replacement lined up → exception ticket; no replacement → decommission",
+      "why": "Ryan's meeting with Phil, Dec 9. The Mac cannot run macOS 26 and is not on the FY27 list, so it is either bridged by an exception or retired"
+    },
+    {
+      "date": "2026-12-09",
+      "what": "[device] (Hesman): exception if Hesman is not back by Dec 31",
+      "why": "Ryan's meeting with Phil, Dec 9. The user is on leave and the Mac has been offline 140+ days"
+    },
+    {
+      "date": "2026-12-09",
+      "what": "Phil owns [device] (Lotz) and [device] (Bertch, escalated to HR)",
+      "why": "Ryan's meeting with Phil, Dec 9"
+    },
+    {
+      "date": "2026-12-09",
+      "what": "[device] is decommissioned once Perrin's Mac mini arrives",
+      "why": "Ryan's Dec 9 status note (\"start decom process\" — the line is unfinished; confirm)"
+    },
+    {
       "date": "2026-12-02",
       "what": "[device] and [device] upgraded, taking the group from 16 to 14",
       "why": "Ryan confirmed Dec 2. Recorded in upgrade_status.csv as \"On target\"; exact version not recorded, as Self Service installs 26.7.1"
@@ -882,26 +982,6 @@ a{color:var(--accent)}
       "date": "2026-12-02",
       "what": "Hand-made lists do not go in Inbox/. The NAC removal list lives in Attachments/Data/",
       "why": "Any CSV with a \"Computer Name\" header is treated by Run Sweep.command as a Jamf group export. Left in the Inbox, this 9-row list would have been ingested as the Dec 2 group 158 snapshot and written a…"
-    },
-    {
-      "date": "2026-12-01",
-      "what": "[device] (Giuliano) is kept on Intel rather than replaced, and retired once STScI no longer supports Intel Macs",
-      "why": "FY27 CFD response in the Nov 19 thread: they need an Intel Mac to support deliveries of their products. It still has to upgrade to macOS 26 to be compliant"
-    },
-    {
-      "date": "2026-12-01",
-      "what": "[device] (Lotz) and [device] (Riess) are excluded from NAC cert removal even though both are still on macOS 15",
-      "why": "Ryan's per-device notes on the Dec 1 export: \"I advise not removing their access.\" Director's Office, and Riess has been handled directly by Phil and Sam"
-    },
-    {
-      "date": "2026-12-01",
-      "what": "The Jamf \"15 Eligible Extended Report\" can include the not-eligible Macs, so the total is taken from the export as it stands and the 4 can't-run-Tahoe Macs are only carried forward when they are…",
-      "why": "The Dec 1 export contained all 4. The router's carry-forward is keyed on names already present, so it added nothing — but the convention \"export + 4\" written throughout this note would have produced…"
-    },
-    {
-      "date": "2026-12-01",
-      "what": "Last Check-in is parsed from either ISO or Jamf's M/D/YY H:MM in project_lib.py and remaining_by_manager.py",
-      "why": "The Dec 1 export used the short format: it crashed remaining_by_manager.py and made compute_metrics report 0 silent devices instead of 3. Snapshots are now normalised to ISO on write"
     }
   ],
   "questions": [
@@ -916,7 +996,10 @@ a{color:var(--accent)}
     "Why did the direct 15.8.1 → Tahoe install fail for Marty Durkin (stayed on 15.8.1; worked after updating to 15.8.2)",
     "Are there Intel Macs in the out-of-scope macOS 26 group (267)?",
     "Does [device] (Geiger) get a final reminder before enforcement?",
-    "What message do the 3 can't-run-26 Macs get?"
+    "What message do the 3 can't-run-26 Macs get?",
+    "Does [device] (Morrison) need an exception?",
+    "What are the ticket numbers for Merle Reinhart's exceptions ([device], [device])",
+    "Is Maria Bertch retiring or retired?"
   ],
   "links": []
 }
