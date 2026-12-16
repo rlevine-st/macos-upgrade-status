@@ -601,8 +601,8 @@ a{color:var(--accent)}
     },
     {
       "date": "2026-12-09",
-      "conf": "tbd",
-      "done": false,
+      "conf": "confirmed",
+      "done": true,
       "event": "Ask Geoff about Thomas Ake's replacement ([device])",
       "owner": "Me"
     },
@@ -616,8 +616,22 @@ a{color:var(--accent)}
     {
       "date": "2026-12-16",
       "conf": "tbd",
+      "done": true,
+      "event": "~~If no answer from Geoff on Ake, loop in Phil~~ — not needed: Geoff answered Dec 7 and Phil was cc'd",
+      "owner": "Me"
+    },
+    {
+      "date": "2026-12-16",
+      "conf": "confirmed",
+      "done": true,
+      "event": "Ryan emailed Thomas Ake (12:35pm) asking about his replacement plans; the decommission has to start because [device] can't upgrade.",
+      "owner": "Me"
+    },
+    {
+      "date": "2026-12-26",
+      "conf": "tbd",
       "done": false,
-      "event": "If no answer from Geoff on Ake, loop in Phil. New computer lined up → exception ticket; none → decommission",
+      "event": "10 days after the Dec 16 email. If Thomas hasn't replied, file a 90-day exception for [device] while a replacement is ordered. Dec 26 is a Saturday, so check Mon Dec 28",
       "owner": "Me"
     },
     {
@@ -892,7 +906,15 @@ a{color:var(--accent)}
           "done": false
         },
         {
-          "t": "Ask Geoff about Thomas Ake's replacement ([device]); loop in Phil if no answer by",
+          "t": "Ask Geoff about Thomas Ake's replacement ([device]) — Geoff replied to Thomas Dec 7 (turn it in; DDRF funding)",
+          "done": true
+        },
+        {
+          "t": "Email Thomas Ake about his replacement plans (Attachments/Email Threads/Ake - Replacement Follow-up (2026-12-16).pdf)",
+          "done": true
+        },
+        {
+          "t": "If Thomas Ake hasn't replied, file a 90-day exception for [device] while a replacement is ordered",
           "done": false
         },
         {
@@ -962,6 +984,11 @@ a{color:var(--accent)}
   ],
   "decisions": [
     {
+      "date": "2026-12-16",
+      "what": "[device] (Ake): if Thomas doesn't reply within 10 days (by Dec 26), file a 90-day exception while a replacement computer is ordered",
+      "why": "Ryan, Dec 16. Refines the Dec 9 path: Geoff has told Thomas to turn the Mac in and replace it through DDRF, so an exception bridges the gap until the new computer arrives rather than waiting on him."
+    },
+    {
       "date": "2026-12-09",
       "what": "[device] (Ake): Ryan asks Geoff; if no answer in a week (Dec 16), loop in Phil. A replacement lined up → exception ticket; no replacement → decommission",
       "why": "Ryan's meeting with Phil, Dec 9. The Mac cannot run macOS 26 and is not on the FY27 list, so it is either bridged by an exception or retired"
@@ -995,11 +1022,6 @@ a{color:var(--accent)}
       "date": "2026-12-02",
       "what": "The 3 Macs that cannot run macOS 26 are on the removal list ([device], [device], [device]), reversing the earlier rule that enforcement applies only to devices that could have complied",
       "why": "Ryan's Dec 2 list. The machines are non-compliant either way and replacements are in train. Consequence to handle: the Final Notice tells users in this position that it does not apply to them, so…"
-    },
-    {
-      "date": "2026-12-02",
-      "what": "Hand-made lists do not go in Inbox/. The NAC removal list lives in Attachments/Data/",
-      "why": "Any CSV with a \"Computer Name\" header is treated by Run Sweep.command as a Jamf group export. Left in the Inbox, this 9-row list would have been ingested as the Dec 2 group 158 snapshot and written a…"
     }
   ],
   "questions": [
